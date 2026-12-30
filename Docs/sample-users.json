@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "0.1",
+  "page": { "id": "users", "title": "Users" },
+  "viewport": { "width": 1280, "height": 720, "unit": "px" },
+  "canvas": { "width": 1280, "height": 900, "unit": "px" },
+  "signals": {
+    "usersLoading": { "description": "Fired when loading users starts" },
+    "usersLoaded": { "description": "Fired after users finish loading", "emittedFromLogic": true },
+    "usersFailed": { "description": "Fired when loading users fails", "emittedFromLogic": true }
+  },
+  "root": {
+    "id": "page_7e2b9d",
+    "idSource": "generated",
+    "name": "Users Page",
+    "widget": "Column",
+    "bounds": { "x": 0, "y": 0, "width": 1280, "height": 900 },
+    "relativeBounds": { "relativeTo": "canvas", "x": 0, "y": 0, "width": 1, "height": 1 },
+    "layout": {
+      "gap": 24,
+      "padding": { "top": 24, "right": 48, "bottom": 48, "left": 48 },
+      "alignItems": "stretch"
+    },
+    "children": [
+      {
+        "id": "row_4c8a1f",
+        "idSource": "generated",
+        "name": "Page Header",
+        "widget": "Row",
+        "bounds": { "x": 48, "y": 24, "width": 1184, "height": 56 },
+        "relativeBounds": { "relativeTo": "parent", "x": 0.0375, "y": 0.0267, "width": 0.925, "height": 0.0622 },
+        "layout": { "gap": 16, "alignItems": "center", "justifyContent": "space-between" },
+        "sizing": { "width": "fill", "height": "hug" },
+        "children": [
+          {
+            "id": "txt_9d3f2a",
+            "idSource": "generated",
+            "name": "Page Title",
+            "widget": "Text",
+            "variant": "default",
+            "bounds": { "x": 48, "y": 34, "width": 220, "height": 36 },
+            "relativeBounds": { "relativeTo": "parent", "x": 0, "y": 0.1786, "width": 0.1858, "height": 0.6429 },
+            "sizing": { "width": "hug", "height": "hug" },
+            "attributes": { "text": "Users", "tag": "h1" }
+          },
+          {
+            "id": "row_6b1e5c",
+            "idSource": "generated",
+            "name": "Header Actions",
+            "widget": "Row",
+            "bounds": { "x": 832, "y": 30, "width": 400, "height": 44 },
+            "relativeBounds": { "relativeTo": "parent", "x": 0.6622, "y": 0.1071, "width": 0.3378, "height": 0.7857 },
+            "layout": { "gap": 12, "alignItems": "center", "justifyContent": "end" },
+            "sizing": { "width": "hug", "height": "hug" },
+            "children": [
+              {
+                "id": "search_input",
+                "idSource": "custom",
+                "name": "Search Users Input",
+                "widget": "Input",
+                "variant": "rectangle",
+                "bounds": { "x": 832, "y": 30, "width": 248, "height": 44 },
+                "relativeBounds": { "relativeTo": "parent", "x": 0, "y": 0, "width": 0.62, "height": 1 },
+                "sizing": { "width": "fixed", "height": "fixed" },
+                "attributes": { "type": "search", "placeholder": "Search users..." },
+                "events": {
+                  "input": [
+                    { "action": "callHandler", "handler": "filterUsers" }
+                  ]
+                }
+              },
+              {
+                "id": "add_user_button",
+                "idSource": "custom",
+                "name": "Add User Button",
+                "widget": "Button",
+                "variant": "rectangle",
+                "bounds": { "x": 1092, "y": 30, "width": 140, "height": 44 },
+                "relativeBounds": { "relativeTo": "parent", "x": 0.65, "y": 0, "width": 0.35, "height": 1 },
+                "sizing": { "width": "fixed", "height": "fixed" },
+                "attributes": { "text": "Add user", "fill": "#2563EB" },
+                "events": {
+                  "click": [
+                    { "action": "callHandler", "handler": "openCreateUserModal" }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "users_panel",
+        "idSource": "custom",
+        "name": "Users Panel",
+        "widget": "Dynamic",
+        "bounds": { "x": 48, "y": 104, "width": 1184, "height": 748 },
+        "relativeBounds": { "relativeTo": "parent", "x": 0.0375, "y": 0.1156, "width": 0.925, "height": 0.8311 },
+        "sizing": { "width": "fill", "height": "flex", "flex": 1 },
+        "reactions": {
+          "usersLoading": [{ "action": "switchView", "view": "loading" }],
+          "usersLoaded": [{ "action": "switchView", "view": "idle" }],
+          "usersFailed": [{ "action": "switchView", "view": "error" }]
+        },
+        "dynamic": {
+          "defaultView": "idle",
+          "views": {
+            "idle": {
+              "id": "users_table",
+              "idSource": "custom",
+              "name": "Users Table",
+              "widget": "Table",
+              "variant": "rectangle",
+              "bounds": { "x": 48, "y": 104, "width": 1184, "height": 748 },
+              "relativeBounds": { "relativeTo": "parent", "x": 0, "y": 0, "width": 1, "height": 1 },
+              "sizing": { "width": "fill", "height": "hug" },
+              "attributes": {
+                "headers": ["Name", "Email", "Role"],
+                "data": [
+                  ["Asha Rao", "asha@example.com", "Admin"],
+                  ["Omar Ali", "omar@example.com", "Editor"]
+                ],
+                "emptyText": "No users found",
+                "striped": true,
+                "hoverable": true
+              }
+            },
+            "loading": {
+              "id": "col_5a7c8e",
+              "idSource": "generated",
+              "name": "Loading View",
+              "widget": "Column",
+              "bounds": { "x": 48, "y": 104, "width": 1184, "height": 748 },
+              "relativeBounds": { "relativeTo": "parent", "x": 0, "y": 0, "width": 1, "height": 1 },
+              "layout": { "gap": 12, "alignItems": "center", "justifyContent": "center" },
+              "children": [
+                {
+                  "id": "prg_2f9d4b",
+                  "idSource": "generated",
+                  "name": "Users Progress",
+                  "widget": "Progress",
+                  "variant": "default",
+                  "bounds": { "x": 490, "y": 454, "width": 300, "height": 12 },
+                  "relativeBounds": { "relativeTo": "parent", "x": 0.3733, "y": 0.4679, "width": 0.2534, "height": 0.016 },
+                  "sizing": { "width": "fixed", "height": "fixed" },
+                  "attributes": { "value": null, "max": 100, "ariaLabel": "Loading users" }
+                },
+                {
+                  "id": "txt_8b3a6c",
+                  "idSource": "generated",
+                  "name": "Loading Label",
+                  "widget": "Text",
+                  "variant": "default",
+                  "bounds": { "x": 490, "y": 478, "width": 300, "height": 24 },
+                  "relativeBounds": { "relativeTo": "parent", "x": 0.3733, "y": 0.5, "width": 0.2534, "height": 0.0321 },
+                  "attributes": { "text": "Loading users...", "tag": "p" },
+                  "verification": { "tolerancePx": 4 }
+                }
+              ]
+            },
+            "error": {
+              "id": "col_1e6d3a",
+              "idSource": "generated",
+              "name": "Error View",
+              "widget": "Column",
+              "bounds": { "x": 48, "y": 104, "width": 1184, "height": 748 },
+              "relativeBounds": { "relativeTo": "parent", "x": 0, "y": 0, "width": 1, "height": 1 },
+              "layout": { "gap": 16, "alignItems": "center", "justifyContent": "center" },
+              "children": [
+                {
+                  "id": "bnr_3c9e7f",
+                  "idSource": "generated",
+                  "name": "Error Banner",
+                  "widget": "Banner",
+                  "variant": "failure",
+                  "bounds": { "x": 380, "y": 418, "width": 520, "height": 60 },
+                  "relativeBounds": { "relativeTo": "parent", "x": 0.2804, "y": 0.4198, "width": 0.4392, "height": 0.0802 },
+                  "sizing": { "width": "percent", "height": "hug", "maxWidth": 520 },
+                  "attributes": { "text": "Failed to load users.", "closable": false }
+                },
+                {
+                  "id": "retry_button",
+                  "idSource": "custom",
+                  "name": "Retry Button",
+                  "widget": "Button",
+                  "variant": "rectangle",
+                  "bounds": { "x": 570, "y": 494, "width": 140, "height": 44 },
+                  "relativeBounds": { "relativeTo": "parent", "x": 0.4409, "y": 0.5214, "width": 0.1182, "height": 0.0588 },
+                  "sizing": { "width": "fixed", "height": "fixed" },
+                  "attributes": { "text": "Retry", "fill": "#2563EB" },
+                  "events": {
+                    "click": [
+                      { "action": "emitSignal", "signal": "usersLoading" },
+                      { "action": "callHandler", "handler": "loadUsers" }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

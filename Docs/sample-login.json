@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "0.1",
+  "page": { "id": "login", "title": "Login" },
+  "viewport": { "width": 1280, "height": 720, "unit": "px" },
+  "canvas": { "width": 1280, "height": 720, "unit": "px" },
+  "root": {
+    "id": "page_3a8c1f",
+    "idSource": "generated",
+    "name": "Login Page",
+    "widget": "Column",
+    "bounds": { "x": 0, "y": 0, "width": 1280, "height": 720 },
+    "relativeBounds": { "relativeTo": "canvas", "x": 0, "y": 0, "width": 1, "height": 1 },
+    "layout": { "alignItems": "center", "justifyContent": "center" },
+    "children": [
+      {
+        "id": "login_card",
+        "idSource": "custom",
+        "name": "Login Card",
+        "widget": "Card",
+        "variant": "rectangle",
+        "bounds": { "x": 440, "y": 184, "width": 400, "height": 352 },
+        "relativeBounds": { "relativeTo": "parent", "x": 0.3438, "y": 0.2556, "width": 0.3125, "height": 0.4889 },
+        "layout": {
+          "gap": 16,
+          "padding": { "top": 32, "right": 32, "bottom": 32, "left": 32 },
+          "alignItems": "stretch"
+        },
+        "sizing": {
+          "width": "percent",
+          "height": "hug",
+          "minWidth": 320,
+          "maxWidth": 440,
+          "alignHorizontal": "center",
+          "alignVertical": "center"
+        },
+        "attributes": { "fill": "#FFFFFF" },
+        "metadata": { "origin": "explicit" },
+        "children": [
+          {
+            "id": "txt_7c2e9b",
+            "idSource": "generated",
+            "name": "Login Title",
+            "widget": "Text",
+            "variant": "default",
+            "bounds": { "x": 472, "y": 216, "width": 336, "height": 36 },
+            "relativeBounds": { "relativeTo": "parent", "x": 0.08, "y": 0.0909, "width": 0.84, "height": 0.1023 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "attributes": { "text": "Sign in", "tag": "h1" }
+          },
+          {
+            "id": "txt_4f1d6a",
+            "idSource": "generated",
+            "name": "Login Subtitle",
+            "widget": "Text",
+            "variant": "default",
+            "bounds": { "x": 472, "y": 268, "width": 336, "height": 24 },
+            "relativeBounds": { "relativeTo": "parent", "x": 0.08, "y": 0.2386, "width": 0.84, "height": 0.0682 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "attributes": { "text": "Enter your account details", "tag": "p" }
+          },
+          {
+            "id": "grp_9b5e2c",
+            "idSource": "generated",
+            "name": "Credentials Group",
+            "widget": "Group",
+            "bounds": { "x": 472, "y": 308, "width": 336, "height": 100 },
+            "relativeBounds": { "relativeTo": "parent", "x": 0.08, "y": 0.3523, "width": 0.84, "height": 0.2841 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "metadata": { "origin": "grouped" },
+            "children": [
+              {
+                "id": "email_input",
+                "idSource": "custom",
+                "name": "Email Input",
+                "widget": "Input",
+                "variant": "rectangle",
+                "bounds": { "x": 472, "y": 308, "width": 336, "height": 44 },
+                "relativeBounds": { "relativeTo": "parent", "x": 0, "y": 0, "width": 1, "height": 0.44 },
+                "sizing": { "width": "fill", "height": "fixed" },
+                "attributes": { "type": "email", "name": "email", "placeholder": "Email", "required": true }
+              },
+              {
+                "id": "password_input",
+                "idSource": "custom",
+                "name": "Password Input",
+                "widget": "Input",
+                "variant": "rectangle",
+                "bounds": { "x": 472, "y": 364, "width": 336, "height": 44 },
+                "relativeBounds": { "relativeTo": "parent", "x": 0, "y": 0.56, "width": 1, "height": 0.44 },
+                "sizing": { "width": "fill", "height": "fixed" },
+                "attributes": { "type": "password", "name": "password", "placeholder": "Password", "required": true }
+              }
+            ]
+          },
+          {
+            "id": "submit_button",
+            "idSource": "custom",
+            "name": "Submit Button",
+            "widget": "Button",
+            "variant": "rectangle",
+            "bounds": { "x": 472, "y": 424, "width": 336, "height": 44 },
+            "relativeBounds": { "relativeTo": "parent", "x": 0.08, "y": 0.6818, "width": 0.84, "height": 0.125 },
+            "sizing": { "width": "fill", "height": "fixed" },
+            "attributes": { "text": "Sign in", "fill": "#2563EB" },
+            "interactionStates": {
+              "hover": { "attributes": { "fill": "#1D4ED8" } },
+              "disabled": { "attributes": { "fill": "#94A3B8" } }
+            },
+            "events": {
+              "click": [
+                { "action": "callHandler", "handler": "handleLogin" }
+              ]
+            }
+          },
+          {
+            "id": "txt_2d8a4e",
+            "idSource": "generated",
+            "name": "Forgot Password Link",
+            "widget": "Text",
+            "variant": "default",
+            "bounds": { "x": 472, "y": 484, "width": 336, "height": 20 },
+            "relativeBounds": { "relativeTo": "parent", "x": 0.08, "y": 0.8523, "width": 0.84, "height": 0.0568 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "attributes": { "text": "Forgot password?", "href": "/reset-password" }
+          }
+        ]
+      }
+    ]
+  }
+}
