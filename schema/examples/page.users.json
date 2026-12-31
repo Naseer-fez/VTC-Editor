@@ -1,0 +1,423 @@
+{
+  "schemaVersion": "1.0",
+  "page": {
+    "id": "users",
+    "title": "Users",
+    "routeId": "users",
+    "lang": "en",
+    "dir": "ltr"
+  },
+  "viewport": { "width": 1280, "height": 720, "unit": "px" },
+  "canvas": { "width": 1280, "height": 900, "unit": "px" },
+  "dataModel": {
+    "users": {
+      "type": "array",
+      "description": "Typed user records projected into users_table via dataColumns.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "email", "role"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      },
+      "initial": [
+        { "id": "u_1", "name": "Asha Rao", "email": "asha@example.com", "role": "Admin" },
+        { "id": "u_2", "name": "Omar Ali", "email": "omar@example.com", "role": "Editor" }
+      ]
+    },
+    "totalCount": {
+      "type": "number",
+      "description": "Total number of matching users.",
+      "initial": 2
+    }
+  },
+  "states": {
+    "usersView": {
+      "type": "enum",
+      "values": ["idle", "loading", "error"],
+      "initial": "idle",
+      "description": "Active view rendered inside users_panel."
+    }
+  },
+  "stateWatchers": [
+    {
+      "id": "scroll-on-users-error",
+      "state": "usersView",
+      "from": "loading",
+      "to": "error",
+      "actions": [
+        { "action": "scrollTo", "target": "users_panel", "behavior": "smooth", "block": "start" }
+      ]
+    }
+  ],
+  "signals": {
+    "usersRequested": {
+      "description": "Fired when UI requests a fresh users fetch."
+    },
+    "usersLoaded": {
+      "description": "Fired by Page.logic.js after users finish loading.",
+      "emittedFromLogic": true,
+      "payload": {
+        "type": "object",
+        "required": ["count"],
+        "properties": {
+          "count": { "type": "number" }
+        }
+      }
+    },
+    "usersFailed": {
+      "description": "Fired by Page.logic.js when loading users fails.",
+      "emittedFromLogic": true,
+      "payload": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "message": { "type": "string" }
+        }
+      }
+    }
+  },
+  "lifecycle": {
+    "onMount": [
+      { "action": "callHandler", "handler": "loadUsers", "payload": { "reason": "mount" } }
+    ]
+  },
+  "provenance": {
+    "createdBy": "migration",
+    "sourceFile": "Docs/sample-users.json",
+    "createdAt": "2026-12-26T08:00:00Z"
+  },
+  "root": {
+    "id": "page_7e2b9d",
+    "idSource": "generated",
+    "name": "Users Page",
+    "widget": "Column",
+    "bounds": { "x": 0, "y": 0, "width": 1280, "height": 900 },
+    "layout": {
+      "gap": 24,
+      "padding": { "top": 24, "right": 48, "bottom": 48, "left": 48 },
+      "alignItems": "stretch"
+    },
+    "sizing": {
+      "width": "fill",
+      "height": "hug",
+      "minHeight": "100vh"
+    },
+    "style": {
+      "background": { "$token": "color.bgCanvas" }
+    },
+    "responsive": {
+      "mobile": {
+        "layout": {
+          "gap": 16,
+          "padding": { "top": 16, "right": 16, "bottom": 24, "left": 16 }
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "row_4c8a1f",
+        "idSource": "generated",
+        "name": "Page Header",
+        "widget": "Row",
+        "bounds": { "x": 48, "y": 24, "width": 1184, "height": 44 },
+        "layout": {
+          "gap": 16,
+          "alignItems": "center",
+          "justifyContent": "space-between"
+        },
+        "sizing": { "width": "fill", "height": "hug" },
+        "responsive": {
+          "mobile": {
+            "bounds": { "x": 16, "y": 16, "width": 358, "height": 92 },
+            "layout": {
+              "direction": "column",
+              "gap": 12,
+              "alignItems": "stretch",
+              "justifyContent": "start"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "txt_9d3f2a",
+            "idSource": "generated",
+            "name": "Page Title",
+            "widget": "Text",
+            "variant": "default",
+            "bounds": { "x": 48, "y": 28, "width": 116, "height": 36 },
+            "sizing": { "width": "hug", "height": "hug", "flexShrink": 0 },
+            "typography": { "$token": "typography.heading.h1" },
+            "a11y": { "headingLevel": 1 },
+            "attributes": {
+              "text": { "$template": "Users ({data.totalCount})", "fallback": "Users" },
+              "tag": "h1"
+            }
+          },
+          {
+            "id": "row_6b1e5c",
+            "idSource": "generated",
+            "name": "Header Actions",
+            "widget": "Row",
+            "bounds": { "x": 832, "y": 24, "width": 400, "height": 44 },
+            "layout": {
+              "gap": 12,
+              "alignItems": "center",
+              "justifyContent": "end"
+            },
+            "sizing": { "width": "hug", "height": "hug", "flexShrink": 0 },
+            "responsive": {
+              "mobile": {
+                "bounds": { "x": 16, "y": 64, "width": 358, "height": 44 },
+                "layout": {
+                  "gap": 8,
+                  "justifyContent": "start"
+                },
+                "sizing": { "width": "fill", "height": "hug" }
+              }
+            },
+            "children": [
+              {
+                "id": "search_input",
+                "idSource": "custom",
+                "name": "Search Users Input",
+                "widget": "Input",
+                "variant": "rectangle",
+                "bounds": { "x": 832, "y": 24, "width": 248, "height": 44 },
+                "sizing": { "width": "fixed", "height": "fixed", "flexShrink": 0 },
+                "style": {
+                  "fill": { "$token": "color.surface" },
+                  "stroke": {
+                    "colors": [{ "$token": "color.border" }],
+                    "widths": [1]
+                  }
+                },
+                "typography": { "$token": "typography.body.default" },
+                "a11y": { "label": "Search users" },
+                "responsive": {
+                  "mobile": {
+                    "sizing": {
+                      "width": "flex",
+                      "flex": 1,
+                      "flexShrink": 1,
+                      "minWidth": 0,
+                      "height": "fixed"
+                    }
+                  }
+                },
+                "events": {
+                  "input": {
+                    "debounceMs": 250,
+                    "actions": [
+                      {
+                        "action": "callHandler",
+                        "handler": "filterUsers",
+                        "payload": {
+                          "query": { "$bind": "event.value", "fallback": "" }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "attributes": {
+                  "type": "search",
+                  "placeholder": "Search users..."
+                }
+              },
+              {
+                "id": "add_user_button",
+                "idSource": "custom",
+                "name": "Add User Button",
+                "widget": "Button",
+                "variant": "rectangle",
+                "bounds": { "x": 1092, "y": 24, "width": 140, "height": 44 },
+                "sizing": { "width": "fixed", "height": "fixed", "flexShrink": 0 },
+                "style": {
+                  "fill": { "$token": "color.primary" }
+                },
+                "typography": {
+                  "preset": { "$token": "typography.body.default" },
+                  "fontWeight": 600,
+                  "color": { "$token": "color.textOnPrimary" }
+                },
+                "interactionStates": {
+                  "hover": {
+                    "style": { "fill": { "$token": "color.primaryHover" } }
+                  }
+                },
+                "responsive": {
+                  "mobile": {
+                    "sizing": { "width": "hug", "height": "fixed", "flexShrink": 0 }
+                  }
+                },
+                "events": {
+                  "click": {
+                    "actions": [
+                      { "action": "callHandler", "handler": "openCreateUserModal" }
+                    ]
+                  }
+                },
+                "attributes": { "text": "Add user" }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "users_panel",
+        "idSource": "custom",
+        "name": "Users Panel",
+        "widget": "Dynamic",
+        "bounds": { "x": 48, "y": 92, "width": 1184, "height": 760 },
+        "sizing": { "width": "fill", "height": "flex", "flex": 1, "minHeight": 200 },
+        "transition": { "preset": "fade", "durationMs": 180, "easing": "ease" },
+        "reactions": {
+          "usersRequested": [
+            { "action": "setState", "state": "usersView", "value": "loading" }
+          ],
+          "usersLoaded": [
+            { "action": "setState", "state": "usersView", "value": "idle" }
+          ],
+          "usersFailed": [
+            { "action": "setState", "state": "usersView", "value": "error" }
+          ]
+        },
+        "dynamic": {
+          "state": "usersView",
+          "views": {
+            "idle": {
+              "id": "users_table",
+              "idSource": "custom",
+              "name": "Users Table",
+              "widget": "Table",
+              "variant": "rectangle",
+              "bounds": { "x": 48, "y": 92, "width": 1184, "height": 760 },
+              "sizing": {
+                "width": "fill",
+                "height": "fill",
+                "overflow": { "x": "auto", "y": "auto" }
+              },
+              "style": {
+                "fill": { "$token": "color.surface" },
+                "stroke": {
+                  "colors": [{ "$token": "color.border" }],
+                  "widths": [1]
+                }
+              },
+              "typography": { "$token": "typography.body.default" },
+              "dataColumns": [
+                { "key": "name", "header": "Name" },
+                { "key": "email", "header": "Email" },
+                { "key": "role", "header": "Role" }
+              ],
+              "attributes": {
+                "headers": ["Name", "Email", "Role"],
+                "data": { "$bind": "data.users" },
+                "emptyText": "No users found",
+                "striped": true,
+                "hoverable": true
+              }
+            },
+            "loading": {
+              "id": "col_5a7c8e",
+              "idSource": "generated",
+              "name": "Loading View",
+              "widget": "Column",
+              "bounds": { "x": 48, "y": 92, "width": 1184, "height": 760 },
+              "layout": {
+                "gap": 12,
+                "alignItems": "center",
+                "justifyContent": "center"
+              },
+              "sizing": { "width": "fill", "height": "fill" },
+              "children": [
+                {
+                  "id": "prg_2f9d4b",
+                  "idSource": "generated",
+                  "name": "Users Progress",
+                  "widget": "Progress",
+                  "variant": "default",
+                  "bounds": { "x": 490, "y": 448, "width": 300, "height": 12 },
+                  "sizing": { "width": "fixed", "height": "fixed", "flexShrink": 0 },
+                  "a11y": { "label": "Loading users", "live": "polite" },
+                  "attributes": { "value": null, "max": 100 }
+                },
+                {
+                  "id": "txt_8b3a6c",
+                  "idSource": "generated",
+                  "name": "Loading Label",
+                  "widget": "Text",
+                  "variant": "default",
+                  "bounds": { "x": 589, "y": 472, "width": 101, "height": 24 },
+                  "sizing": { "width": "hug", "height": "hug" },
+                  "typography": { "$token": "typography.body.muted" },
+                  "attributes": { "text": "Loading users...", "tag": "p" },
+                  "verification": { "tolerancePx": 4 }
+                }
+              ]
+            },
+            "error": {
+              "id": "col_1e6d3a",
+              "idSource": "generated",
+              "name": "Error View",
+              "widget": "Column",
+              "bounds": { "x": 48, "y": 92, "width": 1184, "height": 760 },
+              "layout": {
+                "gap": 16,
+                "alignItems": "center",
+                "justifyContent": "center"
+              },
+              "sizing": { "width": "fill", "height": "fill" },
+              "children": [
+                {
+                  "id": "bnr_3c9e7f",
+                  "idSource": "generated",
+                  "name": "Error Banner",
+                  "widget": "Banner",
+                  "variant": "failure",
+                  "bounds": { "x": 380, "y": 354, "width": 520, "height": 175 },
+                  "sizing": { "width": "percent", "height": "fixed", "maxWidth": 520, "flexShrink": 0 },
+                  "a11y": { "role": "alert", "live": "assertive" },
+                  "attributes": { "text": "Failed to load users.", "closable": false }
+                },
+                {
+                  "id": "retry_button",
+                  "idSource": "custom",
+                  "name": "Retry Button",
+                  "widget": "Button",
+                  "variant": "rectangle",
+                  "bounds": { "x": 570, "y": 545, "width": 140, "height": 44 },
+                  "sizing": { "width": "fixed", "height": "fixed", "flexShrink": 0 },
+                  "style": {
+                    "fill": { "$token": "color.primary" }
+                  },
+                  "typography": {
+                    "preset": { "$token": "typography.body.default" },
+                    "fontWeight": 600,
+                    "color": { "$token": "color.textOnPrimary" }
+                  },
+                  "events": {
+                    "click": {
+                      "actions": [
+                        { "action": "emitSignal", "signal": "usersRequested" },
+                        {
+                          "action": "callHandler",
+                          "handler": "loadUsers",
+                          "payload": { "reason": "retry" }
+                        }
+                      ]
+                    }
+                  },
+                  "attributes": { "text": "Retry" }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0",
+  "page": {
+    "id": "login",
+    "title": "Login",
+    "routeId": "login",
+    "lang": "en",
+    "dir": "ltr"
+  },
+  "viewport": { "width": 1280, "height": 720, "unit": "px" },
+  "canvas": { "width": 1280, "height": 720, "unit": "px" },
+  "states": {
+    "isSubmitting": {
+      "type": "boolean",
+      "initial": false,
+      "description": "True while login request is in flight."
+    },
+    "emailInvalid": {
+      "type": "boolean",
+      "initial": false,
+      "description": "Marks the email field as invalid after validation fails."
+    }
+  },
+  "provenance": {
+    "createdBy": "migration",
+    "sourceFile": "Docs/sample-login.json",
+    "createdAt": "2026-12-26T08:00:00Z"
+  },
+  "root": {
+    "id": "page_3a8c1f",
+    "idSource": "generated",
+    "name": "Login Page",
+    "widget": "Column",
+    "bounds": { "x": 0, "y": 0, "width": 1280, "height": 720 },
+    "layout": {
+      "alignItems": "center",
+      "justifyContent": "center"
+    },
+    "sizing": {
+      "width": "fill",
+      "height": "hug",
+      "minHeight": "100vh"
+    },
+    "style": {
+      "background": { "$token": "color.bgLogin" }
+    },
+    "responsive": {
+      "mobile": {
+        "layout": {
+          "padding": { "top": 24, "right": 16, "bottom": 24, "left": 16 }
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "login_card",
+        "idSource": "custom",
+        "name": "Login Card",
+        "widget": "Card",
+        "variant": "rectangle",
+        "bounds": { "x": 440, "y": 184, "width": 400, "height": 352 },
+        "layout": {
+          "gap": 16,
+          "padding": { "top": 32, "right": 32, "bottom": 32, "left": 32 },
+          "alignItems": "stretch"
+        },
+        "sizing": {
+          "width": "percent",
+          "height": "hug",
+          "minWidth": 320,
+          "maxWidth": 440,
+          "alignHorizontal": "center",
+          "alignVertical": "center"
+        },
+        "style": {
+          "fill": { "$token": "color.surface" },
+          "stroke": {
+            "colors": [{ "$token": "color.border" }],
+            "widths": [1]
+          },
+          "shadow": { "$token": "shadow.card" }
+        },
+        "responsive": {
+          "mobile": {
+            "bounds": { "x": 16, "y": 254, "width": 358, "height": 336 },
+            "layout": {
+              "padding": { "top": 24, "right": 24, "bottom": 24, "left": 24 }
+            },
+            "sizing": {
+              "width": "fill",
+              "minWidth": null,
+              "maxWidth": 440
+            }
+          }
+        },
+        "metadata": { "origin": "explicit" },
+        "children": [
+          {
+            "id": "txt_7c2e9b",
+            "idSource": "generated",
+            "name": "Login Title",
+            "widget": "Text",
+            "variant": "default",
+            "bounds": { "x": 472, "y": 216, "width": 336, "height": 36 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "typography": { "$token": "typography.heading.h1" },
+            "a11y": { "headingLevel": 1 },
+            "attributes": { "text": "Sign in", "tag": "h1" }
+          },
+          {
+            "id": "txt_4f1d6a",
+            "idSource": "generated",
+            "name": "Login Subtitle",
+            "widget": "Text",
+            "variant": "default",
+            "bounds": { "x": 472, "y": 268, "width": 336, "height": 24 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "typography": { "$token": "typography.body.muted" },
+            "attributes": { "text": "Enter your account details", "tag": "p" }
+          },
+          {
+            "id": "grp_9b5e2c",
+            "idSource": "generated",
+            "name": "Credentials Group",
+            "widget": "Group",
+            "bounds": { "x": 472, "y": 308, "width": 336, "height": 100 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "metadata": { "origin": "grouped" },
+            "children": [
+              {
+                "id": "email_input",
+                "idSource": "custom",
+                "name": "Email Input",
+                "widget": "Input",
+                "variant": "rectangle",
+                "bounds": { "x": 472, "y": 308, "width": 336, "height": 44 },
+                "sizing": { "width": "fill", "height": "fixed", "flexShrink": 0 },
+                "style": {
+                  "fill": { "$token": "color.surface" },
+                  "stroke": {
+                    "colors": [{ "$token": "color.border" }],
+                    "widths": [1]
+                  }
+                },
+                "typography": { "$token": "typography.body.default" },
+                "a11y": { "label": "Email address" },
+                "form": {
+                  "fieldName": "email",
+                  "invalidState": "emailInvalid",
+                  "rules": { "required": true, "email": true }
+                },
+                "stateBindings": {
+                  "invalid": { "state": "emailInvalid", "equals": true }
+                },
+                "interactionStates": {
+                  "invalid": {
+                    "style": {
+                      "stroke": {
+                        "colors": [{ "$token": "color.danger" }],
+                        "widths": [1]
+                      }
+                    }
+                  }
+                },
+                "attributes": {
+                  "type": "email",
+                  "name": "email",
+                  "placeholder": "Email",
+                  "required": true,
+                  "autocomplete": "email"
+                }
+              },
+              {
+                "id": "password_input",
+                "idSource": "custom",
+                "name": "Password Input",
+                "widget": "Input",
+                "variant": "rectangle",
+                "bounds": { "x": 472, "y": 364, "width": 336, "height": 44 },
+                "sizing": { "width": "fill", "height": "fixed", "flexShrink": 0 },
+                "style": {
+                  "fill": { "$token": "color.surface" },
+                  "stroke": {
+                    "colors": [{ "$token": "color.border" }],
+                    "widths": [1]
+                  }
+                },
+                "typography": { "$token": "typography.body.default" },
+                "a11y": { "label": "Password" },
+                "form": {
+                  "fieldName": "password",
+                  "rules": { "required": true, "minLength": 8 }
+                },
+                "attributes": {
+                  "type": "password",
+                  "name": "password",
+                  "placeholder": "Password",
+                  "required": true,
+                  "autocomplete": "current-password"
+                }
+              }
+            ]
+          },
+          {
+            "id": "submit_button",
+            "idSource": "custom",
+            "name": "Submit Button",
+            "widget": "Button",
+            "variant": "rectangle",
+            "bounds": { "x": 472, "y": 424, "width": 336, "height": 44 },
+            "sizing": { "width": "fill", "height": "fixed", "flexShrink": 0 },
+            "style": {
+              "fill": { "$token": "color.primary" }
+            },
+            "typography": {
+              "preset": { "$token": "typography.body.default" },
+              "fontWeight": 600,
+              "color": { "$token": "color.textOnPrimary" }
+            },
+            "stateBindings": {
+              "disabled": { "state": "isSubmitting", "equals": true }
+            },
+            "interactionStates": {
+              "hover": {
+                "style": { "fill": { "$token": "color.primaryHover" } }
+              },
+              "disabled": {
+                "style": { "fill": { "$token": "color.disabled" } }
+              }
+            },
+            "events": {
+              "click": {
+                "preventDefault": true,
+                "actions": [
+                  {
+                    "action": "if",
+                    "when": { "state": "isSubmitting", "equals": false },
+                    "then": [
+                      { "action": "setState", "state": "isSubmitting", "value": true },
+                      {
+                        "action": "callHandler",
+                        "handler": "handleLogin",
+                        "payload": { "source": "submit_button" }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "attributes": { "text": "Sign in", "type": "submit" }
+          },
+          {
+            "id": "txt_2d8a4e",
+            "idSource": "generated",
+            "name": "Forgot Password Link",
+            "widget": "Link",
+            "variant": "raw",
+            "bounds": { "x": 472, "y": 484, "width": 336, "height": 20 },
+            "sizing": { "width": "fill", "height": "hug" },
+            "typography": { "$token": "typography.body.link" },
+            "navigation": {
+              "kind": "route",
+              "routeId": "reset-password",
+              "target": "_self"
+            },
+            "attributes": { "content": "Forgot password?" }
+          }
+        ]
+      }
+    ]
+  }
+}
